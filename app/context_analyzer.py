@@ -41,7 +41,7 @@ def analyze_context(chat_history: list[dict], latest_message: str) -> Dict[str, 
     context = "\n".join([f"{m['role']}: {m['content']}" for m in chat_history[-5:]])  # last 5 msgs
     text_input = f"Conversation so far:\n{context}\n\nLatest message:\n{latest_message}\n\nReturn JSON output."
 
-    model = genai.GenerativeModel("gemini-1.5-flash")
+    model = genai.GenerativeModel("gemini-2.5-flash")
 
     try:
         response = model.generate_content(f"{SYSTEM_PROMPT}\n\n{text_input}")
